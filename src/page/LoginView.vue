@@ -6,8 +6,9 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 const loginState = useLoginState()
 const email = ref("")
-const pass = ref("")
+const password = ref("")
 const getUserMessage = ref("")
+
 
 function login() {
   axios.get("http://localhost:8000/sanctum/csrf-cookie", {
@@ -18,8 +19,8 @@ function login() {
         .post(
           "http://localhost:8000/api/login",
           {
-            email: "test2@ezweb.ne.jp",
-            password: "password",
+            email: email.value,
+            password: password.value,
           },
           { withCredentials: true }
         )
@@ -45,7 +46,7 @@ function login() {
         })
         .catch((err) => {
           console.log(err);
-          getUserMessage.value = "ログインに失敗しました！。";
+          getUserMessage.value = "ログインに失敗しました！";
         });
     })
 }
@@ -58,7 +59,7 @@ function login() {
       <p class="mt-2 text-danger">{{ getUserMessage }}</p>
       <form @submit.prevent="login">
         <label><input v-model="email" placeholder="email" /></label>
-        <label><input v-model="pass" placeholder="password" /></label>
+        <label><input v-model="password" placeholder="password" /></label>
         <br />
         <button type="submit">ログイン</button>
       </form>
